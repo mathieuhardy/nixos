@@ -309,7 +309,7 @@
     "custom/trash": {
         "exec": "trash-monitor",
         "return-type": "json",
-        "on-click": "thunar trash:///",
+        "on-click": "ski ~/.local/share/Trash/files/",
         "on-click-right": "trash empty --force --all",
         "tooltip": true
     },

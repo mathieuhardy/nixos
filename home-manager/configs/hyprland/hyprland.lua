@@ -127,7 +127,7 @@ bind(mod .. " + T", exec("wezterm"))
 bind(mod .. " + Return", exec('alacritty --class "alacritty-floating"'))
 
 -- File manager
-bind(mod .. " + E", exec("thunar"))
+bind(mod .. " + E", exec("ski"))
 
 -- Notes
 bind(mod .. " + N", exec("alacritty --class tb -e tb"))

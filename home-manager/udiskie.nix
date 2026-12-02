@@ -13,7 +13,7 @@ _:
     tray = "auto";
     settings = {
       program_config = {
-        file_manager = "thunar";
+        file_manager = "xdg-open";
       };
       # Ignore the encrypted data card (LUKS UUID of the container)
       device_config = [

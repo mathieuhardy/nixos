@@ -44,6 +44,8 @@
   # ────────────────────────────────────────────────────────────────────────────
 
   xdg.mime.defaultApplications = {
+    "inode/directory" = "ski.desktop";
+    "inode/mount-point" = "ski.desktop";
     "image/jpeg" = "swayimg.desktop";
     "image/png" = "swayimg.desktop";
     "image/gif" = "swayimg.desktop";

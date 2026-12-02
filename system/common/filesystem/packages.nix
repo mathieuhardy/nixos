@@ -9,18 +9,9 @@
   ];
 
   programs = {
-    # For thunar to be able to save settings
     nix-ld = {
       enable = true;
       libraries = [ ];
-    };
-
-    thunar = {
-      enable = true;
-      plugins = with pkgs.xfce; [
-        thunar-archive-plugin # zip/unzip
-        thunar-volman # mount volumes
-      ];
     };
   };
 }

@@ -2,8 +2,8 @@ _:
 
 let
   ski = import ./derivation.nix {
-    version = "0.7.0";
-    sha256 = "sha256:1wxc7yd94f0kl66351xh0i972k229llvsn6mhkybzj12m1jakd8y";
+    version = "0.7.4";
+    sha256 = "sha256:05kvmi1f364lsc7srj5svamf9b6ym7ds0dx0l1jqc6dxzb45r44v";
   };
 in
 {
