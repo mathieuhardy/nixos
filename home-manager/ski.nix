@@ -1,11 +1,12 @@
-{ config, osConfig, ... }:
+{ config, lib, ... }:
 
 {
   # ────────────────────────────────────────────────────────────────────────────
-  # Link to configs:
+  # Copy to configs:
   #   ~/.config/ski/settings.json
   # ────────────────────────────────────────────────────────────────────────────
 
-  xdg.configFile."ski/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "/home/${osConfig.settings.userLogin}/${osConfig.settings.repos}/nixos/home-manager/configs/ski/settings.json";
+  home.activation.skiConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    install -Dm644 ${./configs/ski/settings.json} ${config.xdg.configHome}/ski/settings.json
+  '';
 }
