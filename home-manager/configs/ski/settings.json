@@ -1,6 +1,6 @@
 {
   "accent": "#e0a3ff",
-  "animations": true,
+  "animations": false,
   "chooser_view_mode": "List",
   "column_widths": [
     0.0,
@@ -74,7 +74,7 @@
   "remember_view_per_folder": false,
   "remote_previews": false,
   "run_in_background": false,
-  "scale": 0.8500000238418579,
+  "scale": 1.0,
   "scroll_speed": 1.25,
   "search_case": false,
   "search_contents": false,
