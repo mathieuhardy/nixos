@@ -54,4 +54,17 @@ if vim.fn.has("autocmd") then
       vim.opt_local.conceallevel = 0
     end,
   })
+
+  -- Unload buffers when hidden
+  vim.api.nvim_create_autocmd("BufWinLeave", {
+    callback = function(args)
+      local buf = args.buf
+
+      vim.schedule(function()
+        if vim.api.nvim_buf_is_valid(buf) and vim.fn.bufwinnr(buf) == -1 and vim.bo[buf].buftype == "" then
+          require("close_buffers").delete({ type = buf })
+        end
+      end)
+    end,
+  })
 end
