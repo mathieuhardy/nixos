@@ -7,18 +7,20 @@
 }:
 
 let
-  version = "0.2.0";
+  version = "0.3.1";
 
-  arch = {
-    "x86_64-linux" = {
-      url = "https://github.com/cesarferreira/pirata/releases/download/v${version}/pirata-x86_64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-urGnoayxfHAABD1L66L0yooJT9RYj0rzFQzHH9MYdpQ=";
-    };
-    "aarch64-linux" = {
-      url = "https://github.com/cesarferreira/pirata/releases/download/v${version}/pirata-aarch64-unknown-linux-gnu.tar.gz";
-      hash = "sha256-Q83fOVSFPOBAQfoIY1qZ49368oY71uu8A8Ztihez9yQ=";
-    };
-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+  arch =
+    {
+      "x86_64-linux" = {
+        url = "https://github.com/cesarferreira/pirata/releases/download/v${version}/pirata-x86_64-unknown-linux-gnu.tar.gz";
+        hash = "sha256-xDckaQVzBL93u3JSME9MgNjR1LDSMkfM0YH9zrk+IlM=";
+      };
+      "aarch64-linux" = {
+        url = "https://github.com/cesarferreira/pirata/releases/download/v${version}/pirata-aarch64-unknown-linux-gnu.tar.gz";
+        hash = "sha256-Q83fOVSFPOBAQfoIY1qZ49368oY71uu8A8Ztihez9yQ=";
+      };
+    }
+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 in
 
 stdenv.mkDerivation {

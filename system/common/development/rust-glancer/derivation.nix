@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation rec {
   pname = "rust-glancer";
-  version = "0.5.2";
+  version = "0.5.3";
 
   src = fetchurl {
     url = "https://github.com/rust-glancer/rust-glancer/releases/download/v${version}/rust-glancer-x86_64-unknown-linux-gnu.tar.gz";
-    hash = "sha256-DcWlmbAuNz8yy2N03cBoiO4kIZ8EJl60X1LPriqS9HI=";
+    hash = "sha256-mxfL/sUUPTZUAznW38+vk1rksGH6Ts3MYYjx8NsWM9k=";
   };
 
   sourceRoot = ".";
