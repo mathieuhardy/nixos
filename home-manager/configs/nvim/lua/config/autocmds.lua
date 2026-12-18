@@ -61,7 +61,21 @@ if vim.fn.has("autocmd") then
       local buf = args.buf
 
       vim.schedule(function()
-        if vim.api.nvim_buf_is_valid(buf) and vim.fn.bufwinnr(buf) == -1 and vim.bo[buf].buftype == "" then
+        if not vim.api.nvim_buf_is_valid(buf) then return end
+        if vim.fn.bufwinnr(buf) ~= -1 then return end
+        if vim.bo[buf].buftype ~= "" then return end
+
+        -- Don't delete if no other normal window remains (would close sidebars or quit)
+        local has_other_normal_win = false
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+          local wbuf = vim.api.nvim_win_get_buf(win)
+          if wbuf ~= buf and vim.bo[wbuf].buftype == "" then
+            has_other_normal_win = true
+            break
+          end
+        end
+
+        if has_other_normal_win then
           require("close_buffers").delete({ type = buf })
         end
       end)
