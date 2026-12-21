@@ -7,6 +7,7 @@ _:
 
   imports = [
     ./ai.nix
+    ./claude-desktop
     ./common.nix
     ./database.nix
     ./git.nix
