@@ -6,6 +6,7 @@
     cargo-llvm-cov
     cargo-nextest
     mold
+    release-plz
     rust-analyzer
     rustup
   ];
