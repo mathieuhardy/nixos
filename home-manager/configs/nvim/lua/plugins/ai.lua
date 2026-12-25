@@ -2,7 +2,7 @@ return {
   -- Minuet (AI autocompletion via Mistral)
   {
     "milanglacier/minuet-ai.nvim",
-    enabled = true,
+    enabled = false,
     lazy = false,
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -30,5 +30,4 @@ return {
       })
     end,
   },
-
 }
